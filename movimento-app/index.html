@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#050505" />
+  <title>Movimento — Elite Fitness</title>
+
+  <!-- PWA Meta -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/styles/global.css" />
+  <link rel="stylesheet" href="src/styles/login.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
+</head>
+<body>
+
+<div id="root">
+  <h2 class="sr-only">Movimento — Academia Elite Fitness</h2>
+
+  <!-- ================================================
+       TOAST
+       ================================================ -->
+  <div id="toast"></div>
+
+  <!-- ================================================
+       TELA DE LOGIN
+       ================================================ -->
+  <div id="login">
+    <div class="login-hero">
+      <!-- Hex pattern -->
+      <svg class="hex-grid" viewBox="0 0 390 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hex" x="0" y="0" width="40" height="46" patternUnits="userSpaceOnUse">
+            <polygon points="20,1 39,11.5 39,34.5 20,45 1,34.5 1,11.5"
+                     fill="none" stroke="#E8001D" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="390" height="320" fill="url(#hex)"/>
+      </svg>
+
+      <div class="hero-glow"></div>
+
+      <div class="orb-wrap">
+        <div class="orb">
+          <div class="orb-core"></div>
+          <div class="orb-shine"></div>
+          <div class="orb-ring-1"></div>
+          <div class="orb-ring-2"></div>
+          <div class="orb-ring-3"></div>
+          <div class="orb-center">
+            <div class="orb-logo">MVT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-brand">
+        <h1>MOVI<span>MENTO</span></h1>
+        <p>Elite Fitness Experience</p>
+      </div>
+    </div>
+
+    <div class="login-form">
+      <div class="login-form-head">
+        <h2>Bem-vindo de volta</h2>
+        <p>Acesse sua conta para continuar</p>
+      </div>
+
+      <div class="inp-wrap">
+        <i class="ti ti-mail inp-icon"></i>
+        <input type="email" placeholder="E-mail" value="joao@academia.com" autocomplete="email" />
+      </div>
+
+      <div class="inp-wrap">
+        <i class="ti ti-lock inp-icon"></i>
+        <input type="password" placeholder="Senha" value="••••••••" autocomplete="current-password" />
+      </div>
+
+      <div class="forgot">Esqueci a senha</div>
+
+      <button class="btn-primary" onclick="doLogin()">
+        <i class="ti ti-login"></i> ENTRAR
+      </button>
+
+      <div class="divlabel">ou continue com</div>
+
+      <button class="btn-outline" onclick="doLogin()">
+        <i class="ti ti-brand-google"></i> Entrar com Google
+      </button>
+
+      <div class="signup-row">
+        Novo por aqui? <span onclick="doLogin()">Criar conta grátis</span>
+      </div>
+    </div>
+  </div>
+  <!-- /login -->
+
+
+  <!-- ================================================
+       APP PRINCIPAL
+       ================================================ -->
+  <div id="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="tb-logo">MOVI<span>MENTO</span></div>
+      <div class="tb-right">
+        <div class="tb-icon-btn" onclick="app.toggleNotifPanel()">
+          <i class="ti ti-bell"></i>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="tb-avatar" onclick="goPage('perfil')">JS</div>
+      </div>
+    </div>
+
+    <!-- NOTIFICAÇÕES PANEL -->
+    <div id="notif-panel">
+      <div class="notif-head">
+        <h4>Notificações</h4>
+        <span>Marcar como lidas</span>
+      </div>
+      <div id="notif-list"></div>
+    </div>
+
+    <!-- MODAL TREINO DO PERSONAL -->
+    <div id="treino-modal" onclick="if(event.target===this)app.closeTreinoModal()">
+      <div class="modal-sheet" id="modal-treino-content"></div>
+    </div>
+
+
+    <!-- ============================================
+         PÁGINA: HOME
+         ============================================ -->
+    <div id="pg-home" class="page active" style="padding-bottom:16px">
+
+      <!-- Hero Card -->
+      <div class="hero-section fadein">
+        <div class="hero-card" onclick="app.openTreinoModal()">
+          <div class="hero-today-tag">
+            <i class="ti ti-flame"></i> TREINO DE HOJE
+          </div>
+          <div class="hero-title">Peito &<br>Tríceps</div>
+          <div class="hero-sub">Enviado pelo Prof. Marcus • Semana 3 de 8</div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item"><i class="ti ti-clock"></i> 55 min</div>
+            <div class="hero-meta-item"><i class="ti ti-flame"></i> 420 kcal</div>
+            <div class="hero-meta-item"><i class="ti ti-barbell"></i> 6 exercícios</div>
+          </div>
+
+          <div class="hero-progress">
+            <div class="hp-label">
+              <span>Progresso do plano</span><span>62%</span>
+            </div>
+            <div class="hp-track">
+              <div class="hp-fill" id="hp1" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <button class="btn-red"><i class="ti ti-player-play"></i> INICIAR</button>
+            <button class="btn-ghost">Ver detalhes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats fadein">
+        <div class="qs-item r">
+          <div class="qs-icon r"><i class="ti ti-barbell"></i></div>
+          <div class="qs-val">4<span style="font-size:13px;color:var(--text3)">/5</span></div>
+          <div class="qs-label">Treinos</div>
+        </div>
+        <div class="qs-item g">
+          <div class="qs-icon g"><i class="ti ti-flame"></i></div>
+          <div class="qs-val">1.640<span style="font-size:10px;color:var(--text3)"> kcal</span></div>
+          <div class="qs-label">Queimadas</div>
+        </div>
+        <div class="qs-item b">
+          <div class="qs-icon b"><i class="ti ti-clock"></i></div>
+          <div class="qs-val">3h<span style="font-size:13px;color:var(--text3)">20m</span></div>
+          <div class="qs-label">Ativo</div>
+        </div>
+      </div>
+
+      <!-- Ring Card -->
+      <div class="ring-section fadein" style="margin-top:14px">
+        <div class="ring-card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 90 90">
+              <circle class="ring-bg"   cx="45" cy="45" r="35"/>
+              <circle class="ring-fill" id="ring1" cx="45" cy="45" r="35"/>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct">80%</div>
+              <div class="ring-lbl">SEMANA</div>
+            </div>
+          </div>
+          <div class="ring-stats">
+            <div class="rs-item">
+              <div class="rs-icon"><i class="ti ti-trophy" style="font-size:14px;color:var(--gold)"></i></div>
+              <div class="rs-info">
+                <div class="rs-val">127 <span>treinos</span></div>
+                <div class="rs-name">Total histórico</div>
+              </div>
+            </div>
+            <div class="rs-item">
+              <div class="rs-icon"><i class="ti ti-trending-up" style="font-size:14px;color:var(--green)"></i></div>
+              <div class="rs-info">
+                <div class="rs-val">-8kg <span>total</span></div>
+                <div class="rs-name">Peso perdido</div>
+              </div>
+            </div>
+            <div class="rs-item">
+              <div class="rs-icon"><i class="ti ti-calendar" style="font-size:14px;color:var(--blue)"></i></div>
+              <div class="rs-info">
+                <div class="rs-val">17 <span>meses</span></div>
+                <div class="rs-name">Membro desde Jan 2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check-in -->
+      <div class="checkin-section fadein" style="margin-top:14px">
+        <div class="checkin-card">
+          <div class="checkin-top">
+            <div class="ch-icon"><i class="ti ti-calendar-check"></i></div>
+            <div class="ch-info">
+              <h4>Check-in semanal</h4>
+              <p>4 de 5 dias concluídos</p>
+            </div>
+            <div class="badge badge-green" style="margin-left:auto">
+              <i class="ti ti-flame" style="font-size:10px"></i> ATIVO
+            </div>
+          </div>
+          <div class="week-dots">
+            <div class="wd"><div class="wd-label">SEG</div><div class="wd-dot done"><i class="ti ti-check"></i></div></div>
+            <div class="wd"><div class="wd-label">TER</div><div class="wd-dot done"><i class="ti ti-check"></i></div></div>
+            <div class="wd"><div class="wd-label">QUA</div><div class="wd-dot done"><i class="ti ti-check"></i></div></div>
+            <div class="wd"><div class="wd-label">QUI</div><div class="wd-dot today"></div></div>
+            <div class="wd"><div class="wd-label">SEX</div><div class="wd-dot"></div></div>
+            <div class="wd"><div class="wd-label">SAB</div><div class="wd-dot"></div></div>
+            <div class="wd"><div class="wd-label">DOM</div><div class="wd-dot"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Trainer Card -->
+      <div style="margin:14px 18px 0" class="fadein">
+        <div class="pt-card">
+          <div class="pt-header">
+            <div class="pt-avatar">ML</div>
+            <div class="pt-info">
+              <h4>Prof. Marcus Lima</h4>
+              <p>Seu personal trainer</p>
+            </div>
+            <div class="pt-online">
+              <div class="pt-online-dot"></div>online
+            </div>
+          </div>
+
+          <div class="pt-treino-badge">
+            <i class="ti ti-clipboard-list"></i>
+            <div>
+              <div class="pt-treino-title">Treino enviado para hoje</div>
+              <div class="pt-treino-sub">Peito & Tríceps • 6 exercícios • Enviado às 08:15</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <button class="btn-blue" onclick="app.openTreinoModal()" style="flex:1">
+              <i class="ti ti-eye"></i> Ver treino
+            </button>
+            <button class="btn-blue" onclick="app.chamarPersonal()" style="flex:1;background:rgba(0,229,160,0.08);color:var(--green);border-color:rgba(0,229,160,0.25)">
+              <i class="ti ti-brand-whatsapp"></i> WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WhatsApp Academia -->
+      <div style="margin:12px 0 0" class="fadein">
+        <div class="whatsapp-card" onclick="app.chamarAcademia()">
+          <div class="wa-icon"><i class="ti ti-brand-whatsapp"></i></div>
+          <div class="wa-info">
+            <h4>Fale com a Academia</h4>
+            <p>Atendimento via WhatsApp • Seg–Sáb 6h–22h</p>
+          </div>
+          <i class="ti ti-chevron-right wa-chevron"></i>
+        </div>
+      </div>
+
+      <!-- Planos -->
+      <div style="margin-top:20px" class="fadein">
+        <div class="sec-head">
+          <h3>Planos de Assinatura</h3>
+          <span class="see-all">Ver todos</span>
+        </div>
+        <div class="scroll-row">
+
+          <div class="plano-card ativo">
+            <div class="plano-badge red">ATIVO</div>
+            <div class="plano-icon pi-red"><i class="ti ti-bolt"></i></div>
+            <div class="plano-name">Smart</div>
+            <div class="plano-price">R$79<span>/mês</span></div>
+            <div class="plano-features">
+              <div class="pf-item"><i class="ti ti-check"></i>Acesso livre</div>
+              <div class="pf-item"><i class="ti ti-check"></i>App incluso</div>
+              <div class="pf-item"><i class="ti ti-check"></i>Aulas coletivas</div>
+            </div>
+          </div>
+
+          <div class="plano-card gold-card">
+            <div class="plano-badge gold">PREMIUM</div>
+            <div class="plano-icon pi-gold"><i class="ti ti-crown"></i></div>
+            <div class="plano-name gold-txt">Black</div>
+            <div class="plano-price" style="color:var(--gold-hi)">R$139<span>/mês</span></div>
+            <div class="plano-features">
+              <div class="pf-item gold"><i class="ti ti-check"></i>Personal trainer</div>
+              <div class="pf-item gold"><i class="ti ti-check"></i>Nutrição inclusa</div>
+              <div class="pf-item gold"><i class="ti ti-check"></i>Acesso 24h</div>
+            </div>
+          </div>
+
+          <div class="plano-card">
+            <div class="plano-icon pi-red"><i class="ti ti-users"></i></div>
+            <div class="plano-name">Duo</div>
+            <div class="plano-price">R$119<span>/mês</span></div>
+            <div class="plano-features">
+              <div class="pf-item"><i class="ti ti-check"></i>2 acessos</div>
+              <div class="pf-item"><i class="ti ti-check"></i>Compartilhar</div>
+              <div class="pf-item"><i class="ti ti-check"></i>App incluso</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- spacer for nav -->
+      <div style="height:8px"></div>
+    </div>
+    <!-- /pg-home -->
+
+
+    <!-- ============================================
+         PÁGINA: EXERCÍCIOS
+         ============================================ -->
+    <div id="pg-exercicios" class="page" style="padding-bottom:16px">
+
+      <div style="padding:16px 18px 0">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:2px;margin-bottom:4px">
+          Exercícios
+        </div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--font-ui);margin-bottom:16px">
+          Biblioteca completa de movimentos
+        </div>
+        <div id="ex-chips"
+             style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px;margin-bottom:4px">
+        </div>
+      </div>
+
+      <!-- Grid de exercícios -->
+      <div class="scroll-row" id="ex-grid" style="margin-bottom:20px;margin-top:12px"></div>
+
+      <!-- Body Map -->
+      <div style="padding:0 0 16px">
+        <div class="sec-head">
+          <h3>Músculos trabalhados hoje</h3>
+        </div>
+        <div class="bodymap-card">
+          <div class="bodymap-inner">
+            <div class="body-svg-wrap">
+              <svg width="110" height="195" viewBox="0 0 110 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cabeça -->
+                <ellipse cx="55" cy="20" rx="16" ry="18" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Pescoço -->
+                <rect x="50" y="36" width="10" height="8" rx="3" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+                <!-- Torso -->
+                <rect id="bm-torso" x="33" y="42" width="44" height="52" rx="10" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Braço esquerdo -->
+                <rect id="bm-larm" x="10" y="44" width="20" height="44" rx="8" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Braço direito -->
+                <rect id="bm-rarm" x="80" y="44" width="20" height="44" rx="8" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Antebraço esquerdo -->
+                <rect x="12" y="90" width="16" height="32" rx="6" fill="#141414" stroke="#222" stroke-width="1"/>
+                <!-- Antebraço direito -->
+                <rect x="82" y="90" width="16" height="32" rx="6" fill="#141414" stroke="#222" stroke-width="1"/>
+                <!-- Core / abdômen -->
+                <ellipse id="bm-core" cx="55" cy="89" rx="13" ry="9" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Perna esquerda -->
+                <rect id="bm-lleg" x="36" y="96" width="16" height="58" rx="8" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Perna direita -->
+                <rect id="bm-rleg" x="58" y="96" width="16" height="58" rx="8" fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1.5"/>
+                <!-- Panturrilha esq -->
+                <rect x="38" y="156" width="12" height="30" rx="6" fill="#141414" stroke="#222" stroke-width="1"/>
+                <!-- Panturrilha dir -->
+                <rect x="60" y="156" width="12" height="30" rx="6" fill="#141414" stroke="#222" stroke-width="1"/>
+              </svg>
+            </div>
+
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px;padding-top:4px">
+              <div class="bh-item" onclick="highlightMuscle('torso','#E8001D')">
+                <div class="bh-dot" style="background:#E8001D"></div>
+                <div>
+                  <div class="bh-name">Peitoral</div>
+                  <div class="bh-sets">4 séries hoje</div>
+                </div>
+              </div>
+              <div class="bh-item" onclick="highlightMuscle('rarm','#FF944A');highlightMuscle('larm','#FF944A')">
+                <div class="bh-dot" style="background:#FF944A"></div>
+                <div>
+                  <div class="bh-name">Tríceps</div>
+                  <div class="bh-sets">3 séries hoje</div>
+                </div>
+              </div>
+              <div class="bh-item" onclick="highlightMuscle('core','#4AB0FF')">
+                <div class="bh-dot" style="background:#4AB0FF"></div>
+                <div>
+                  <div class="bh-name">Core</div>
+                  <div class="bh-sets">2 séries hoje</div>
+                </div>
+              </div>
+              <div class="bh-item" onclick="highlightMuscle('lleg','#00E5A0');highlightMuscle('rleg','#00E5A0')">
+                <div class="bh-dot" style="background:#00E5A0"></div>
+                <div>
+                  <div class="bh-name">Pernas</div>
+                  <div class="bh-sets">Amanhã</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+    </div>
+    <!-- /pg-exercicios -->
+
+
+    <!-- ============================================
+         PÁGINA: METAS
+         ============================================ -->
+    <div id="pg-metas" class="page" style="padding-bottom:16px">
+
+      <div style="padding:16px 18px 0">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:2px;margin-bottom:4px">
+          Metas
+        </div>
+        <div style="font-size:12px;color:var(--text3);font-family:var(--font-ui);margin-bottom:16px">
+          Maio 2026 • Acompanhamento mensal
+        </div>
+
+        <!-- Progresso geral -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;margin-bottom:18px;position:relative;overflow:hidden">
+          <div style="position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(232,0,29,0.1) 0%,transparent 70%)"></div>
+
+          <div style="font-size:10px;color:var(--text3);letter-spacing:2px;font-family:var(--font-ui);font-weight:700;margin-bottom:6px">
+            PROGRESSO GERAL
+          </div>
+          <div style="font-family:var(--font-display);font-size:68px;color:var(--red);line-height:1;letter-spacing:2px">
+            68<span style="font-size:32px;color:var(--text3)">%</span>
+          </div>
+          <div style="height:4px;background:var(--bg4);border-radius:99px;overflow:hidden;margin-top:16px">
+            <div id="pg-fill" style="height:100%;background:linear-gradient(90deg,var(--red-dark),var(--red));border-radius:99px;width:0%;transition:.9s;box-shadow:0 0 8px rgba(232,0,29,0.4)"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text3);margin-top:8px;font-family:var(--font-ui)">
+            Você está indo muito bem esse mês! 🔥
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de metas -->
+      <div class="meta-card">
+        <div class="meta-icon mi-r"><i class="ti ti-barbell"></i></div>
+        <div class="meta-info">
+          <div class="meta-name">Treinos por semana</div>
+          <div class="meta-track"><div class="meta-fill mf1" style="width:0%;background:var(--red)"></div></div>
+          <div class="meta-nums"><span>4 de 5</span><span>Meta: 5</span></div>
+        </div>
+        <div class="meta-pct" style="color:var(--red)">80%</div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-icon mi-g"><i class="ti ti-flame"></i></div>
+        <div class="meta-info">
+          <div class="meta-name">Calorias queimadas</div>
+          <div class="meta-track"><div class="meta-fill mf2" style="width:0%;background:var(--green)"></div></div>
+          <div class="meta-nums"><span>1.640 kcal</span><span>Meta: 2.500</span></div>
+        </div>
+        <div class="meta-pct" style="color:var(--green)">66%</div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-icon mi-b"><i class="ti ti-clock"></i></div>
+        <div class="meta-info">
+          <div class="meta-name">Tempo ativo</div>
+          <div class="meta-track"><div class="meta-fill mf3" style="width:0%;background:var(--blue)"></div></div>
+          <div class="meta-nums"><span>3h 20min</span><span>Meta: 5h</span></div>
+        </div>
+        <div class="meta-pct" style="color:var(--blue)">67%</div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-icon mi-r"><i class="ti ti-weight"></i></div>
+        <div class="meta-info">
+          <div class="meta-name">Perda de peso</div>
+          <div class="meta-track"><div class="meta-fill mf4" style="width:0%;background:var(--red)"></div></div>
+          <div class="meta-nums"><span>-2,1 kg</span><span>Meta: -5 kg</span></div>
+        </div>
+        <div class="meta-pct" style="color:var(--red)">42%</div>
+      </div>
+
+      <!-- Nova meta card -->
+      <div style="margin:4px 18px 16px;background:var(--bg2);border:1px dashed var(--border);border-radius:var(--r-lg);padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.15s"
+           onclick="app.showToast('Em breve: adicione suas próprias metas! 🎯','ti-target')">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--bg3);display:flex;align-items:center;justify-content:center">
+          <i class="ti ti-plus" style="font-size:20px;color:var(--text3)"></i>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;font-family:var(--font-ui);color:var(--text2)">Adicionar nova meta</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">Personalize seus objetivos</div>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+    </div>
+    <!-- /pg-metas -->
+
+
+    <!-- ============================================
+         PÁGINA: PERFIL
+         ============================================ -->
+    <div id="pg-perfil" class="page" style="padding-bottom:16px">
+
+      <!-- Header perfil -->
+      <div style="padding:20px 18px 0;margin-bottom:20px">
+
+        <!-- Avatar + info -->
+        <div style="display:flex;flex-direction:column;align-items:center;padding:16px 0 20px;border-bottom:1px solid var(--border)">
+          <div style="position:relative;margin-bottom:12px">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--red-dark),var(--red));border:3px solid var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:28px;color:#fff;box-shadow:0 0 0 6px rgba(232,0,29,0.12)">
+              JS
+            </div>
+            <div style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;border-radius:50%;background:var(--green);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center">
+              <i class="ti ti-check" style="font-size:11px;color:#000"></i>
+            </div>
+          </div>
+
+          <div style="font-family:var(--font-display);font-size:28px;letter-spacing:2px">João Silva</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px;font-family:var(--font-ui)">
+            joao@academia.com
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center">
+            <div class="badge badge-red">
+              <i class="ti ti-bolt" style="font-size:10px"></i> PLANO SMART
+            </div>
+            <div class="badge" style="background:var(--bg3);color:var(--text3);border:1px solid var(--border)">
+              <i class="ti ti-calendar" style="font-size:10px"></i> 17 meses
+            </div>
+            <div class="badge badge-green">
+              <i class="ti ti-check" style="font-size:10px"></i> ATIVO
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px">
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:16px 10px;text-align:center">
+            <div style="font-family:var(--font-display);font-size:30px;color:var(--red);letter-spacing:1px">127</div>
+            <div style="font-size:10px;color:var(--text3);font-family:var(--font-ui);margin-top:2px">Treinos</div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:16px 10px;text-align:center">
+            <div style="font-family:var(--font-display);font-size:30px;color:var(--red);letter-spacing:1px">84h</div>
+            <div style="font-size:10px;color:var(--text3);font-family:var(--font-ui);margin-top:2px">Horas</div>
+          </div>
+          <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:16px 10px;text-align:center">
+            <div style="font-family:var(--font-display);font-size:30px;color:var(--green);letter-spacing:1px">-8kg</div>
+            <div style="font-size:10px;color:var(--text3);font-family:var(--font-ui);margin-top:2px">Perdidos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu items -->
+      <div style="padding:0 18px">
+
+        <div style="font-size:10px;color:var(--text4);font-family:var(--font-ui);font-weight:700;letter-spacing:2px;margin-bottom:10px">
+          CONTA
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="pmi-icon"><i class="ti ti-user-edit"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label">Editar perfil</div>
+            <div class="pmi-sub">Nome, foto e informações</div>
+          </div>
+          <i class="ti ti-chevron-right pmi-chevron"></i>
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="pmi-icon"><i class="ti ti-credit-card"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label">Plano e pagamento</div>
+            <div class="pmi-sub">Smart • R$79/mês</div>
+          </div>
+          <i class="ti ti-chevron-right pmi-chevron"></i>
+        </div>
+
+        <div style="font-size:10px;color:var(--text4);font-family:var(--font-ui);font-weight:700;letter-spacing:2px;margin-bottom:10px;margin-top:20px">
+          SUPORTE
+        </div>
+
+        <div class="profile-menu-item" onclick="app.chamarAcademia()">
+          <div class="pmi-icon" style="background:rgba(0,229,160,0.1)"><i class="ti ti-brand-whatsapp" style="color:var(--green)"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label">Falar com a Academia</div>
+            <div class="pmi-sub">WhatsApp • Atendimento humano</div>
+          </div>
+          <i class="ti ti-external-link pmi-chevron"></i>
+        </div>
+
+        <div class="profile-menu-item" onclick="app.chamarPersonal()">
+          <div class="pmi-icon" style="background:rgba(74,176,255,0.1)"><i class="ti ti-message-circle" style="color:var(--blue)"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label">Falar com Prof. Marcus</div>
+            <div class="pmi-sub">Seu personal trainer</div>
+          </div>
+          <i class="ti ti-external-link pmi-chevron"></i>
+        </div>
+
+        <div style="font-size:10px;color:var(--text4);font-family:var(--font-ui);font-weight:700;letter-spacing:2px;margin-bottom:10px;margin-top:20px">
+          CONFIGURAÇÕES
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="pmi-icon"><i class="ti ti-bell"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label">Notificações</div>
+            <div class="pmi-sub">Treinos, metas e lembretes</div>
+          </div>
+          <i class="ti ti-chevron-right pmi-chevron"></i>
+        </div>
+
+        <div class="profile-menu-item">
+          <div class="pmi-icon"><i class="ti ti-shield-lock"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label">Privacidade e segurança</div>
+            <div class="pmi-sub">Senha e autenticação</div>
+          </div>
+          <i class="ti ti-chevron-right pmi-chevron"></i>
+        </div>
+
+        <div class="profile-menu-item" onclick="doLogout()"
+             style="margin-top:8px;border-color:rgba(232,0,29,0.15);background:rgba(232,0,29,0.04)">
+          <div class="pmi-icon" style="background:rgba(232,0,29,0.15)"><i class="ti ti-logout" style="color:var(--red)"></i></div>
+          <div style="flex:1">
+            <div class="pmi-label" style="color:var(--red)">Sair da conta</div>
+          </div>
+          <i class="ti ti-chevron-right pmi-chevron"></i>
+        </div>
+
+        <!-- Versão -->
+        <div style="text-align:center;margin-top:20px;font-size:11px;color:var(--text4);font-family:var(--font-ui)">
+          Movimento v2.0.0 · Elite Fitness
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+    </div>
+    <!-- /pg-perfil -->
+
+
+    <!-- ============================================
+         BOTTOM NAVIGATION
+         ============================================ -->
+    <nav class="bot-nav">
+      <button class="bn-item active" onclick="goPage('home',this)">
+        <div class="bn-indicator"></div>
+        <i class="ti ti-home-2"></i>Início
+      </button>
+      <button class="bn-item" onclick="goPage('exercicios',this)">
+        <div class="bn-indicator"></div>
+        <i class="ti ti-barbell"></i>Treinos
+      </button>
+      <button class="bn-item" onclick="goPage('metas',this)">
+        <div class="bn-indicator"></div>
+        <i class="ti ti-target"></i>Metas
+      </button>
+      <button class="bn-item" onclick="goPage('perfil',this)">
+        <div class="bn-indicator"></div>
+        <i class="ti ti-user-circle"></i>Perfil
+      </button>
+    </nav>
+
+  </div>
+  <!-- /main -->
+
+</div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
