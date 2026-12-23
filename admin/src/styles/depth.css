@@ -1,0 +1,53 @@
+/* =============================================
+   PROFUNDIDADE 3D — mesmo padrão do app do aluno (ver DESIGN.md › Profundidade)
+   ============================================= */
+
+/* Nível 3: destaque (resumo financeiro do mês, lado vermelho do login) */
+.month, .login-side {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--red-glass);
+  border-color: rgba(255, 90, 100, 0.22);
+  box-shadow: var(--rim), var(--depth-3), var(--glow-red);
+}
+.month::before, .login-side::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--waves), var(--sheen);
+  pointer-events: none;
+}
+.month .label, .month .muted, .month-facts dt, .month-facts dd small { color: rgba(255, 228, 230, 0.8); }
+.month-facts, .month-facts > div + div { border-color: rgba(255, 255, 255, 0.14); }
+.month .meter { background: rgba(0, 0, 0, 0.3); }
+.month .meter div { background: linear-gradient(90deg, #fff, #ffd6db); box-shadow: 0 0 10px rgba(255, 255, 255, 0.4); }
+.month-facts .bad dt, .month-facts .bad dt i { color: #ffd0d6; }
+
+/* Nível 2: cartões de vidro */
+.card, .side-card, .preset, .table-wrap, .totals, .ex-table, .sidebar {
+  background: var(--sheen), var(--glass);
+  box-shadow: var(--rim), var(--depth-2);
+}
+.preset.custom { background: transparent; box-shadow: none; }
+
+/* Nível 1: controles em relevo */
+.btn.primary, .btn.danger { box-shadow: var(--bevel), var(--depth-1), 0 10px 24px -10px rgba(232, 0, 29, 0.6); }
+.btn.primary:active:not(:disabled), .btn.danger:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.btn:not(.primary):not(.danger):not(.ghost), .icon-btn, .avatar { box-shadow: var(--rim), var(--depth-1); }
+.plate {
+  background: radial-gradient(120% 90% at 30% 0%, #ff3a50, transparent 60%), linear-gradient(160deg, #e8001d, #9a0012);
+  box-shadow: var(--bevel), 0 4px 10px -4px rgba(232, 0, 29, 0.7);
+  text-shadow: 0 1px 0 rgba(90, 0, 10, 0.55);
+}
+.day-btn:not(.active) .plate { background: rgba(255, 255, 255, 0.08); box-shadow: var(--rim); text-shadow: none; }
+
+/* Caveira em relevo */
+.brand img, .login-side-logo, .login-card > img, .boot img { filter: var(--emboss); }
+
+.dialog, .savebar { box-shadow: var(--rim), var(--depth-3); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .month, .login-side { background: linear-gradient(150deg, #8a0010, #3a0005); }
+}
+
+.empty-emoji { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45)); margin-bottom: 6px; }

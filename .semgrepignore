@@ -1,0 +1,13 @@
+# Só o código do projeto: dependências, builds e dados gerados ficam de fora.
+node_modules/
+client/node_modules/
+admin/node_modules/
+client/dist/
+admin/dist/
+publico/
+models/Xenova/
+client/public/ort/
+data/local-db.json
+data/nutricao/gerado/
+.impeccable/
+tests/resultados/

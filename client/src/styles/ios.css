@@ -1,0 +1,425 @@
+/* =============================================
+   CAMADA iOS — arredondamento, material de vidro, toques com mola
+   Fica por último no index.css e refina o sistema base.
+   ============================================= */
+
+/* ─── Fundo: brilho vermelho ambiente (os cartões de vidro "pegam" essa luz) ─── */
+html, body { background-color: #070505; }
+body {
+  background-image:
+    radial-gradient(120% 55% at 50% -12%, rgba(232, 0, 29, 0.26), transparent 62%),
+    radial-gradient(70% 40% at 100% 105%, rgba(232, 0, 29, 0.12), transparent 70%);
+  background-attachment: fixed;
+  touch-action: manipulation;
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ─── Toque: resposta no pressionar, escala 0.96 com volta suave ─── */
+button, .btn-primary, .btn-outline, a.login-staff {
+  -webkit-user-select: none; user-select: none;
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+button:active:not(:disabled), .btn-primary:active, .btn-outline:active {
+  transform: scale(var(--press));
+  transition-duration: 80ms;
+}
+
+/* ─── Material de vidro ─── */
+.glass, .today, .panel, .contact-card, .plan-card, .ficha-day, .goal-card, .ex-card,
+.workout-card, .stat-card, .menu-panel, .id-card, .notice-card {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-highlight), var(--shadow-card);
+}
+
+/* ─── Botões ─── */
+.btn-primary {
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: var(--radius-full);
+  background: var(--btn-red);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-red);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.btn-primary:hover { background: var(--btn-red); filter: brightness(1.06); }
+.btn-primary .glyph { margin-left: -2px; }
+.btn-outline {
+  min-height: 52px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-edge);
+  background: rgba(255, 255, 255, 0.06);
+}
+.btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+.btn-ghost, .btn-add { border-radius: var(--radius-full); }
+.btn-add { min-height: 40px; padding: 0 16px; background: rgba(255, 255, 255, 0.06); border-color: var(--glass-edge); }
+
+.icon-btn {
+  width: 44px; height: 44px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--glass-edge);
+  color: var(--text1);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+}
+.icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.badge-dot { top: -3px; right: -3px; box-shadow: 0 0 0 2px #120c0c; }
+.avatar-chip {
+  width: 44px; height: 44px;
+  background: linear-gradient(180deg, #2c2424, #1a1515);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-highlight);
+}
+
+/* ─── Topo translúcido com borda que some no conteúdo ─── */
+.topbar {
+  background: linear-gradient(180deg, rgba(10, 7, 7, 0.82) 55%, rgba(10, 7, 7, 0));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, #000 78%, transparent);
+  padding-bottom: var(--space-5);
+}
+.topbar-info h1 { font-size: 32px; }
+.topbar-logo { filter: drop-shadow(0 4px 10px rgba(232, 0, 29, 0.45)); }
+
+/* ─── Tab bar flutuante (cápsula de vidro + pílula que desliza) ─── */
+.app-nav {
+  left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  max-width: calc(var(--app-max-width) - 24px);
+  margin: 0 auto;
+  transform: none;
+  height: 66px;
+  padding: 6px;
+  border-radius: var(--radius-full);
+  background: rgba(24, 18, 18, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-float);
+}
+.nav-pill {
+  position: absolute;
+  top: 6px; bottom: 6px; left: 6px;
+  width: calc((100% - 12px) / var(--n));
+  border-radius: var(--radius-full);
+  background: rgba(232, 0, 29, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 66, 86, 0.22);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 420ms var(--spring);
+}
+.nav-item {
+  position: relative; z-index: 1;
+  border-radius: var(--radius-full);
+  gap: 2px;
+  font-size: 11px;
+}
+.nav-item.active::before { display: none; }
+.nav-item i { font-size: 23px; transition: transform 300ms var(--spring); }
+.nav-item.active i { transform: translateY(-1px) scale(1.06); }
+.app-main { padding-bottom: calc(66px + 10px + env(safe-area-inset-bottom, 0px) + 28px); }
+
+/* ─── Toast estilo "ilha" no topo ─── */
+.toast {
+  top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto;
+  transform: translate(-50%, -16px) scale(0.9);
+  background: #000;
+  color: var(--text1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 20px 12px 14px;
+  box-shadow: var(--shadow-float);
+  transition: opacity 220ms var(--ease-out), transform 420ms var(--spring-pop);
+}
+.toast.show { transform: translate(-50%, 0) scale(1); }
+.toast i { color: var(--red-ink); font-size: 20px; }
+
+/* ─── Saudação + sequência ─── */
+.greeting { align-items: center; }
+.greeting h2 { font-family: var(--font-display); font-weight: 400; font-size: 34px; letter-spacing: 0.01em; line-height: 1; }
+.streak {
+  padding: 6px 12px 6px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 120, 40, 0.12);
+  border: 1px solid rgba(255, 140, 60, 0.25);
+  color: #ffb27a;
+  font-size: var(--fs-xs);
+}
+.streak i { color: #ff8a3d; font-size: 16px; }
+
+/* ─── Cartão "treino de hoje" ─── */
+.today {
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(232, 0, 29, 0.22), transparent 55%),
+    var(--glass-strong);
+}
+.today h2 { font-family: var(--font-ui); font-weight: 750; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+.today-preview { border-top: none; gap: 2px; }
+.today-preview li { padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.today-preview li:last-of-type:not(.more) { border-bottom: none; }
+.today-rotation { gap: 8px; }
+.today-rotation button {
+  min-width: 44px; height: 36px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-edge);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 19px;
+}
+.today-rotation button.current { background: var(--text1); color: #120c0c; border-color: transparent; }
+
+/* Placa do dia: squircle com luz */
+.day-plate {
+  border-radius: 14px;
+  background: var(--btn-red);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-red);
+}
+.day-plate.lg { width: 72px; height: 76px; font-size: 60px; border-radius: 20px; }
+.day-plate.done { background: rgba(62, 207, 114, 0.14); border-color: rgba(62, 207, 114, 0.3); box-shadow: none; }
+.day-plate.empty { box-shadow: none; }
+
+/* ─── Painéis ─── */
+.panel { border-radius: var(--radius-md); padding: 18px; }
+.panel-head h3 { font-size: var(--fs-lg); }
+
+/* Semana: bolinhas cheias, hoje com anel */
+.week-dot {
+  width: 36px; height: 36px;
+  border: none;
+  background: rgba(255, 255, 255, 0.07);
+  transition: transform 300ms var(--spring-pop), background-color 200ms;
+}
+.week-day.done .week-dot {
+  background: var(--btn-red);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px -4px rgba(232, 0, 29, 0.7);
+}
+.week-day.is-today:not(.done) .week-dot { border: none; box-shadow: inset 0 0 0 2px var(--text1); background: transparent; }
+.week-goals { border-top-color: rgba(255, 255, 255, 0.06); }
+.progress-track { height: 8px; background: rgba(255, 255, 255, 0.08); }
+.progress-fill { background: linear-gradient(90deg, var(--red-press), var(--red-hi)); }
+
+/* Contatos */
+.contact-card { border-radius: var(--radius-md); padding: 12px 12px 12px 14px; }
+.contact-avatar { width: 46px; height: 46px; background: linear-gradient(180deg, #332929, #1f1919); box-shadow: var(--glass-highlight); }
+.wa-btn {
+  width: 48px; height: 48px;
+  background: linear-gradient(180deg, #3ee07d, #22b85e);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px -6px rgba(46, 200, 110, 0.7);
+}
+.wa-btn:hover { background: linear-gradient(180deg, #46e886, #27c265); }
+
+.plan-card { border-radius: var(--radius-md); }
+.plan-card-icon { border-radius: 14px; }
+
+/* ─── Ficha ─── */
+.ficha-day { border-radius: var(--radius-lg); padding: 18px; }
+.ficha-head h2 { font-size: 40px; }
+.day-tabs { gap: 8px; padding: 2px 2px 6px; }
+.day-tab {
+  min-width: 54px; height: 54px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  transition: transform 160ms var(--ease-out), background-color 200ms, box-shadow 200ms;
+}
+.day-tab.active {
+  background: var(--btn-red);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-red);
+}
+.ex-list li, .ex-list li:last-child { border-color: rgba(255, 255, 255, 0.06); }
+.ex-list li:first-child { border-top: none; }
+.ex-list li:last-child { border-bottom: none; }
+
+/* Checklist: círculo que "acende" com mola */
+.check { position: relative; display: inline-flex; width: 28px; height: 28px; }
+.check-ring { position: absolute; inset: 2px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.22); transition: opacity 200ms; }
+.check-fill {
+  position: absolute; inset: 0; color: var(--ok);
+  opacity: 0; transform: scale(0.25); filter: blur(4px);
+  transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1), transform 380ms var(--spring-pop), filter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.check.on .check-fill { opacity: 1; transform: scale(1); filter: blur(0); }
+.check.on .check-ring { opacity: 0; }
+.ex-list.checklist .ex-list-num { width: 30px; font-size: inherit; }
+.ex-list.checklist li > button { border-radius: 16px; padding: 12px 8px; margin: 0 -8px; width: calc(100% + 16px); }
+.ex-list.checklist li > button:active { background: rgba(255, 255, 255, 0.05); transform: scale(0.985); }
+.ex-list.checklist li.done strong { text-decoration: none; color: var(--text3); }
+
+/* Catálogo */
+.chip { min-height: 40px; padding: 0 16px; border-color: var(--glass-edge); background: var(--glass); }
+.chip.active { background: var(--text1); color: #120c0c; border-color: transparent; }
+.ex-card { border-radius: var(--radius-md); padding: 14px; }
+.ex-icon { border-radius: 14px; background: rgba(232, 0, 29, 0.1); }
+
+/* ─── Sheets: vidro pesado, cantos de iPhone, arrastar para fechar ─── */
+.scrim { background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); transition: opacity 360ms var(--ease-out); }
+.modal-sheet, .video-modal {
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--glass-heavy);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-float);
+  transition: transform 480ms var(--spring);
+  padding-top: 8px;
+}
+.sheet-grab { touch-action: none; cursor: grab; margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-4) 4px; }
+.sheet-grab:active { cursor: grabbing; }
+.modal-handle { width: 40px; height: 5px; background: rgba(255, 255, 255, 0.28); margin-bottom: 14px; }
+.modal-head h2 { font-family: var(--font-ui); font-weight: 750; font-size: 24px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.modal-head .icon-btn.close { width: 34px; height: 34px; font-size: 17px; margin: 0; color: var(--text2); }
+.sheet-letra { min-width: 36px; height: 38px; border-radius: 12px; font-family: var(--font-display); font-weight: 400; font-size: 28px; background: var(--btn-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3); margin: 0; }
+.sheet-footer { background: linear-gradient(180deg, rgba(22, 17, 17, 0), var(--glass-heavy) 30%); }
+.sheet-footer .btn-primary { flex: 1; max-width: 240px; }
+@media (min-width: 900px) {
+  .modal-sheet, .video-modal { border-radius: var(--radius-xl); border-bottom: 1px solid rgba(255, 255, 255, 0.09); transition: opacity 220ms, transform 380ms var(--spring); }
+  .sheet-grab { cursor: default; touch-action: auto; }
+}
+
+/* Campos */
+.field input { min-height: 52px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border-color: var(--glass-edge); }
+.field input:focus { background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 0 4px rgba(232, 0, 29, 0.18); }
+
+/* Planos / info */
+.plan-choice { border-radius: var(--radius-md); border-color: var(--glass-edge); background: rgba(255, 255, 255, 0.04); }
+.info-section { border-color: rgba(255, 255, 255, 0.06); }
+
+/* ─── Notificações: painel de vidro com cantos arredondados ─── */
+.notif-panel {
+  top: 8px; right: 8px; bottom: 8px; height: auto;
+  border-radius: var(--radius-xl);
+  background: var(--glass-heavy);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transform: translateX(calc(100% + 16px));
+  transition: transform 460ms var(--spring);
+}
+.notif-item { border-color: rgba(255, 255, 255, 0.06); }
+
+/* ─── Metas ─── */
+.progress-hero { border-radius: var(--radius-lg); }
+.goal-card { border-radius: var(--radius-md); }
+.goal-icon { border-radius: 14px; background: rgba(255, 255, 255, 0.07); }
+.icon-choice { border-radius: 16px; }
+
+/* ─── Perfil: lista agrupada estilo Ajustes ─── */
+.profile-avatar { background: var(--btn-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-red); }
+.id-card { border-radius: var(--radius-md); border-style: solid; }
+.menu-panel { border-radius: var(--radius-md); padding: 4px 0; }
+.menu-row { border-radius: 0; min-height: 54px; padding: 0 16px; position: relative; }
+.menu-row + .menu-row::before { content: ''; position: absolute; top: 0; left: 52px; right: 0; height: 1px; background: rgba(255, 255, 255, 0.07); }
+.menu-row i:first-child {
+  width: 30px; height: 30px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.08); color: var(--text1); font-size: 17px;
+}
+.menu-row:active { background: rgba(255, 255, 255, 0.05); transform: none; }
+.stat-card { border-radius: 20px; }
+.btn-outline.danger { background: rgba(232, 0, 29, 0.08); }
+
+/* ─── Workout ─── */
+.workout-card { border-radius: var(--radius-md); padding: 12px 12px 12px 14px; gap: 14px; }
+.workout-ico {
+  width: 46px; height: 46px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 14px; background: rgba(232, 0, 29, 0.12); color: var(--red-ink); font-size: 24px;
+}
+.workout-play {
+  width: 52px; height: 52px;
+  background: var(--btn-red);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-red);
+}
+.workout-play:hover { background: var(--btn-red); filter: brightness(1.07); }
+.workout-card.hist { box-shadow: none; background: rgba(255, 255, 255, 0.03); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Treino ao vivo: botões grandes como o Cronômetro do iPhone */
+.live { background: radial-gradient(90% 55% at 50% 0%, rgba(232, 0, 29, 0.22), transparent 60%), #070505; }
+.live-clock { flex-shrink: 0; aspect-ratio: 1; border: none; box-shadow: inset 0 0 0 3px rgba(232, 0, 29, 0.85), 0 0 60px -10px rgba(232, 0, 29, 0.45); }
+.live-bar { background: none; padding: 0; justify-content: space-between; margin-top: var(--space-5); }
+.live-btn {
+  width: 78px; height: 78px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text1);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+.live-btn.stop { background: rgba(232, 0, 29, 0.25); color: var(--red-ink); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(232, 0, 29, 0.35); }
+.live-time { text-align: center; }
+
+/* ─── Login ─── */
+.login-visual { border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+.login-tabs { position: relative; border-radius: var(--radius-full); padding: 4px; background: rgba(255, 255, 255, 0.06); border-color: var(--glass-edge); }
+.login-tabs::before {
+  content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px;
+  width: calc(50% - 4px);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: var(--glass-highlight), 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 400ms var(--spring);
+}
+.login-tabs.register::before { transform: translateX(100%); }
+.login-tabs button { position: relative; z-index: 1; border-radius: var(--radius-full); }
+.login-tabs button.active { background: none; }
+.login-staff { border-radius: var(--radius-full); }
+@media (min-width: 900px) {
+  .login-visual { border-radius: 0 var(--radius-xl) var(--radius-xl) 0; }
+}
+
+/* ─── Desktop: barra lateral com itens em pílula ─── */
+@media (min-width: 900px) {
+  .app-nav {
+    position: sticky; top: 12px; left: auto; right: auto; bottom: auto;
+    width: 232px; min-width: 232px; max-width: 232px;
+    height: calc(100vh - 24px); height: calc(100dvh - 24px);
+    margin: 12px 0 12px 12px;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+  }
+  .nav-pill { display: none; }
+  .nav-item { border-radius: var(--radius-full); font-size: var(--fs-md); gap: var(--space-3); min-height: 46px; }
+  .nav-item i { font-size: 21px; }
+  .topbar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav-item.active { background: rgba(232, 0, 29, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 66, 86, 0.22); }
+  .nav-item.active i { transform: none; }
+  .app-main { padding-bottom: var(--space-6); }
+  .topbar { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ─── Acessibilidade: menos movimento / menos transparência ─── */
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill, .modal-sheet, .notif-panel, .toast { transition: opacity 150ms !important; }
+  button:active:not(:disabled) { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .panel, .contact-card, .plan-card, .ficha-day, .goal-card, .ex-card, .workout-card,
+  .stat-card, .menu-panel, .id-card, .app-nav, .modal-sheet, .notif-panel {
+    background: var(--bg-elevated) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}
+
+/* Entrada da página sem prender overlays fixos (sem transform depois da animação) */
+.page-content { animation-fill-mode: backwards; }
+
+/* Aviso com ação (ex.: Desfazer) */
+.toast.com-acao { pointer-events: auto; padding-right: 6px; }
+.toast-acao {
+  margin-left: 6px; min-height: 34px; padding: 0 14px; border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.14); color: var(--text1); font-size: var(--fs-sm); font-weight: 750;
+}
+.toast:not(.show) .toast-acao { pointer-events: none; }
+
+/* Alvos de toque ≥ 44px (encontrados no teste por plataforma) */
+.today-rotation button { height: 44px; min-width: 48px; }
+.week-goals { min-height: 44px; }

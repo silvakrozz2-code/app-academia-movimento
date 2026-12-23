@@ -1,0 +1,163 @@
+/* =============================================
+   PROFUNDIDADE 3D — padrão do design system (ver DESIGN.md › Profundidade)
+   Inspirado no ícone do app: vidro vermelho, faixas de brilho, borda de luz,
+   caveira em relevo. Importado por último no index.css.
+   ============================================= */
+
+/* ─── Nível 3: destaque da tela (vidro vermelho com ondas) ─── */
+.today, .kcal-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--red-glass);
+  border-color: rgba(255, 90, 100, 0.22);
+  box-shadow: var(--rim), var(--depth-3), var(--glow-red);
+}
+.today::before, .kcal-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: var(--waves), var(--sheen);
+  pointer-events: none;
+}
+.today .today-meta, .today-preview li span:last-child, .kcal-anel-label span, .kcal-resta, .macro span { color: rgba(255, 228, 230, 0.78); }
+.today-preview li { border-bottom-color: rgba(255, 255, 255, 0.1); }
+.macro { border-bottom-color: rgba(255, 255, 255, 0.1); }
+.today .btn-primary {
+  background: linear-gradient(180deg, #ffffff, #efe7e3);
+  color: #8a0010;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 6px rgba(120, 0, 15, 0.18), var(--depth-2);
+}
+.today .btn-primary:hover { filter: brightness(1.03); }
+.today-rotation button { background: rgba(0, 0, 0, 0.22); border-color: rgba(255, 255, 255, 0.14); }
+.today-rotation button.current { background: #fff; color: #8a0010; box-shadow: var(--depth-1); }
+.kcal-anel-fundo { stroke: rgba(0, 0, 0, 0.3); }
+.kcal-anel-valor { stroke: #fff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45)); }
+.link-btn { background: rgba(0, 0, 0, 0.25); }
+
+/* ─── Nível 2: cartões de vidro com brilho e borda de luz ─── */
+.panel, .contact-card, .plan-card, .ficha-day, .goal-card, .ex-card, .workout-card, .stat-card,
+.menu-panel, .id-card, .kcal-atalho, .kcal-mini button, .progress-hero {
+  background: var(--sheen), var(--glass);
+  box-shadow: var(--rim), var(--depth-2);
+}
+.workout-card.hist { background: rgba(255, 255, 255, 0.03); box-shadow: none; }
+
+/* ─── Nível 1: controles em relevo (apertáveis) ─── */
+.btn-primary, .kcal-camera, .workout-play, .wa-btn, .day-tab.active, .week-day.done .week-dot,
+.kcal-atalho-ico, .sheet-letra, .profile-avatar {
+  box-shadow: var(--bevel), var(--depth-1), 0 10px 24px -10px rgba(232, 0, 29, 0.6);
+}
+.wa-btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 6px rgba(0, 70, 30, 0.35), var(--depth-1); }
+/* Ao tocar, afunda 1 px e a sombra encolhe — sensação física de botão */
+.btn-primary:active:not(:disabled), .kcal-camera:active, .workout-play:active, .wa-btn:active, .kcal-mini button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.icon-btn, .avatar-chip, .mini-btn { box-shadow: var(--rim), var(--depth-1); }
+
+/* Placa do dia em relevo, como a caveira do ícone */
+.day-plate:not(.done):not(.empty) {
+  background: radial-gradient(120% 90% at 30% 0%, #ff3a50, transparent 60%), linear-gradient(160deg, #e8001d, #9a0012);
+  box-shadow: var(--bevel), var(--depth-2), 0 12px 26px -12px rgba(232, 0, 29, 0.75);
+  text-shadow: 0 2px 0 rgba(90, 0, 10, 0.55), 0 6px 12px rgba(60, 0, 6, 0.5);
+}
+
+/* ─── Barra de abas: vidro grosso flutuando ─── */
+.app-nav { box-shadow: var(--rim), var(--depth-3); }
+.nav-pill { background: linear-gradient(180deg, rgba(255, 60, 80, 0.28), rgba(232, 0, 29, 0.14)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 66, 86, 0.25); }
+
+/* ─── Caveira em relevo ─── */
+.topbar-logo, .brand-logo, .boot-logo, .done-logo { filter: var(--emboss); }
+
+/* ─── Login: o bloco vermelho vira o vidro do ícone ─── */
+.login-visual { background: var(--red-glass); box-shadow: var(--depth-3); }
+.login-visual::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--waves), var(--sheen);
+  pointer-events: none;
+}
+.login-visual::before { opacity: 0.1; }
+
+/* Sheets e diálogos: borda de luz no topo */
+.modal-sheet, .video-modal, .notif-panel { box-shadow: var(--rim), var(--depth-3); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .today, .kcal-hero, .login-visual { background: linear-gradient(150deg, #8a0010, #3a0005); }
+}
+@media (prefers-contrast: more) {
+  .today::before, .kcal-hero::before, .login-visual::after { display: none; }
+}
+
+/* ─── Emojis SVG (Fluent Emoji, MIT) ─── */
+.emoji { display: inline-block; flex-shrink: 0; vertical-align: middle; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); user-select: none; }
+.empty-state .emoji { margin-bottom: 4px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45)); }
+.workout-ico { background: rgba(255, 255, 255, 0.06) !important; box-shadow: var(--rim); }
+.goal-icon .emoji { width: 28px; height: 28px; }
+.ref-nome .emoji { margin-right: -2px; }
+.ref-dia-tipo { display: inline-flex; align-items: center; gap: 6px; }
+.ref-resultados button .emoji { margin-right: 2px; }
+.ref-resultados button > span { flex: 1; }
+.streak .emoji { margin: -3px 0; }
+.live-title .emoji, .done-logo { filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5)); }
+.ref-vazio .emoji { align-self: center; }
+
+/* ─── Comemoração (treino concluído) — o único momento "de festa" do app ─── */
+.festa {
+  position: fixed; inset: 0; z-index: 130;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: radial-gradient(70% 50% at 50% 40%, rgba(232, 0, 29, 0.35), rgba(0, 0, 0, 0.82));
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: festaFundo 280ms var(--ease-out) both;
+}
+@keyframes festaFundo { from { opacity: 0; } }
+.festa-card {
+  width: min(360px, 100%); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 28px 22px 22px; border-radius: var(--radius-xl);
+  background: var(--waves), var(--red-glass);
+  border: 1px solid rgba(255, 90, 100, 0.25);
+  box-shadow: var(--rim), var(--depth-3), var(--glow-red);
+  animation: festaCard 520ms var(--spring-pop) both;
+}
+@keyframes festaCard { from { opacity: 0; transform: translateY(24px) scale(0.92); } }
+.festa-emojis { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 4px; margin-bottom: 4px; }
+.festa-trofeu { animation: festaTrofeu 620ms var(--spring-pop) 120ms both; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55)); }
+@keyframes festaTrofeu { from { opacity: 0; transform: scale(0.3) rotate(-12deg); } }
+.festa-lado { animation: festaLado 500ms var(--spring-pop) 320ms both; }
+.festa-lado.esq { --dx: 18px; margin-right: -6px; }
+.festa-lado.dir { --dx: -18px; margin-left: -6px; }
+@keyframes festaLado { from { opacity: 0; transform: translateX(var(--dx)) scale(0.4); } }
+.festa h2 { font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: 0.01em; }
+.festa p { color: rgba(255, 228, 230, 0.85); font-weight: 600; margin-top: -4px; }
+.festa-seq { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 10px; border-radius: var(--radius-full); background: rgba(0, 0, 0, 0.25); font-weight: 700; font-size: var(--fs-sm); }
+.festa .btn-primary { margin-top: 10px; background: linear-gradient(180deg, #fff, #efe7e3); color: #8a0010; }
+
+/* ─── Itens reconhecidos entram em cascata (ocasional: evita "aparecer do nada") ─── */
+.ref-lista .ref-item { animation: itemEntra 260ms var(--ease-out) backwards; }
+.ref-lista .ref-item:nth-child(2) { animation-delay: 45ms; }
+.ref-lista .ref-item:nth-child(3) { animation-delay: 90ms; }
+.ref-lista .ref-item:nth-child(4) { animation-delay: 135ms; }
+.ref-lista .ref-item:nth-child(n+5) { animation-delay: 180ms; }
+@keyframes itemEntra { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .festa, .festa-card, .festa-trofeu, .festa-lado { animation: festaFundo 200ms ease both !important; }
+  .ref-lista .ref-item { animation: none; }
+}
+
+/* ─── Guia de primeiro uso (Calorias) ─── */
+.guia {
+  padding: 18px; border-radius: var(--radius-lg);
+  background: var(--sheen), var(--glass); border: 1px solid var(--glass-edge);
+  box-shadow: var(--rim), var(--depth-2);
+  display: flex; flex-direction: column; gap: 14px;
+  animation: itemEntra 320ms var(--ease-out) both;
+}
+.guia h3 { font-size: var(--fs-lg); font-weight: 750; }
+.guia ol { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.guia li { display: flex; align-items: center; gap: 14px; }
+.guia li span { display: flex; flex-direction: column; }
+.guia li strong { font-size: var(--fs-md); font-weight: 700; }
+.guia li small { font-size: var(--fs-xs); color: var(--text2); }
+.guia p { font-size: var(--fs-xs); color: var(--text2); line-height: 1.5; }

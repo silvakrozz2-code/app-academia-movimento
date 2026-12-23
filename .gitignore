@@ -1,0 +1,50 @@
+# Dependências
+node_modules/
+client/node_modules/
+
+# Variáveis de ambiente e segredos
+.env
+config/serviceAccountKey.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build do front-end
+client/dist/
+
+# Vídeos dos exercícios (arquivos grandes — não versionar)
+client/public/videos/*.mp4
+
+# Banco local de desenvolvimento (gerado automaticamente)
+data/local-db.json
+
+# Build do painel
+admin/dist/
+admin/node_modules/
+.impeccable/review/
+
+# Modelo de IA do contador de calorias (baixado por npm run nutricao:modelo)
+models/
+
+# WebAssembly copiado de node_modules (scripts/copiar-wasm.mjs)
+client/public/ort/
+
+# Resultados dos testes automáticos
+tests/resultados/
+
+.vercel
+.env*
+
+# Segredo do despertador de notificações (scripts/vercel-segredos.js PUSH)
+config/cron-secret.txt

@@ -1,0 +1,225 @@
+/* =============================================
+   Layout responsivo — celular e PC
+   =============================================
+   Celular (< 900 px): barra inferior, uma coluna (nada muda além dos ajustes abaixo).
+   PC (≥ 900 px): lateral fixa com a marca, topo fixo com vidro (o título não passa
+   por cima do conteúdo), conteúdo largo em grade de duas colunas.
+   Carregado por último: vence as regras antigas de base.css / ios.css.
+   ============================================= */
+
+/* ─── Itens que só existem no PC ─── */
+.nav-brand, .nav-user, .nav-item.so-pc { display: none; }
+/* No celular, em Calorias, Metas fica aceso */
+.nav-item.active-mobile { color: var(--text1); }
+.nav-item.active-mobile i { color: var(--red-ink); }
+
+@media (min-width: 900px) {
+  .nav-item.active-mobile { color: var(--text2); }
+  .nav-item.active-mobile i { color: inherit; }
+
+  /* ─── Casca ─── */
+  .app-shell {
+    max-width: none; /* ocupa a janela inteira, de ponta a ponta */
+    width: 100%;
+    flex-direction: row;
+    align-items: flex-start;
+    padding-right: 12px;
+  }
+
+  /* ─── Lateral ─── */
+  .app-nav {
+    width: 256px; min-width: 256px; max-width: 256px;
+    padding: 18px 12px 12px;
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    padding: 4px 10px 22px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .nav-brand img { width: 34px; height: auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)); }
+  .nav-brand span { display: flex; flex-direction: column; line-height: 1; }
+  .nav-brand strong {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text1);
+  }
+  .nav-brand small {
+    margin-top: 4px; font-size: 11px; font-weight: 650; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--red-ink);
+  }
+  .nav-item.so-pc { display: flex; }
+  .nav-item:focus-visible, .nav-user:focus-visible { outline: 2px solid var(--red-ink); outline-offset: 2px; }
+
+  .nav-user {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: auto;
+    padding: 10px;
+    border-radius: 18px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: background var(--dur);
+  }
+  .nav-user:hover { background: rgba(255, 255, 255, 0.07); }
+  .nav-user-av {
+    width: 38px; height: 38px; flex-shrink: 0;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    font-size: 13px; font-weight: 750;
+    background: var(--btn-red, var(--red)); color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 8px rgba(232, 0, 29, 0.25);
+  }
+  .nav-user-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .nav-user-txt strong { font-size: var(--fs-sm); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-user-txt small { font-size: var(--fs-xs); color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .nav-user > i { color: var(--text3); font-size: 16px; }
+
+  /* ─── Topo: fixo, com vidro — o título nunca fica por cima dos cartões ─── */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    padding: 22px 28px 16px;
+    background: rgba(11, 10, 10, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .topbar-logo { display: none; } /* a marca já está na lateral */
+  .topbar-info h1 { font-size: 34px; }
+  .avatar-chip { display: none; } /* o aluno já aparece no rodapé da lateral */
+
+  /* ─── Conteúdo ─── */
+  .app-main { width: 100%; }
+  .page-content {
+    max-width: 1680px; /* só limita em monitores muito largos */
+    width: 100%;
+    padding: 20px 28px 40px;
+    gap: 20px;
+  }
+
+  /* ─── Início: duas colunas ─── */
+  .home-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+    align-items: start;
+  }
+  .home-page > .greeting { grid-column: 1 / -1; }
+  .home-page > .today { grid-column: 1; grid-row: 2 / span 2; align-self: stretch; justify-content: space-between; }
+  .home-page > .kcal-atalho { grid-column: 2; grid-row: 2; }
+  .home-page > .rings-card { grid-column: 2; grid-row: 3; }
+  .home-page > .panel:not(.rings-card) { grid-column: 1; grid-row: 4; }
+  .home-page > .two-col { grid-column: 2; grid-row: 4; display: flex; flex-direction: column; gap: 12px; align-self: stretch; }
+  .home-page > .two-col > .contact-card { width: 100%; flex: 1; }
+  .home-page > .agua-card { grid-column: 1; grid-row: 5; }
+  .home-page > .plan-card { grid-column: 2; grid-row: 5; align-self: start; }
+  .home-page > .unidades { grid-column: 1 / -1; grid-row: 6; }
+  .greeting h2 { font-size: 30px; }
+
+  /* ─── Ficha: ficha à esquerda, biblioteca de exercícios à direita ─── */
+  .ficha-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .ex-grid { grid-template-columns: 1fr; gap: 8px; }
+  /* Cartão de exercício em linha: ícone · nome/série · vídeo */
+  .ex-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 14px; row-gap: 2px;
+    align-items: center;
+    padding: 10px 14px 10px 10px;
+  }
+  .ex-card .ex-icon { grid-row: 1 / span 2; }
+  .ex-card strong { grid-column: 2; align-self: end; }
+  .ex-card .ex-sets { grid-column: 2; align-self: start; }
+  .ex-card .ex-play {
+    grid-column: 3; grid-row: 1 / span 2;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text2);
+    transition: background var(--dur), color var(--dur);
+  }
+  .ex-card:hover .ex-play { background: var(--red); color: #fff; }
+  .chip-row { flex-wrap: wrap; overflow: visible; }
+
+  /* ─── Workout: grade de cartões ─── */
+  .workout-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .workout-card:not(.hist) {
+    flex-direction: column; align-items: flex-start;
+    min-height: 168px; padding: 18px; gap: 12px;
+    position: relative;
+  }
+  .workout-card:not(.hist) strong { font-size: 19px; flex: 0; }
+  .workout-card:not(.hist) .workout-play { position: absolute; right: 16px; bottom: 16px; }
+  .workout-card.hist { min-height: 0; }
+  .workout-h { margin-top: 8px; }
+  .workout-card:not(.hist) .workout-ico { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 18px; }
+  .workout-card:not(.hist) .workout-ico img, .workout-card:not(.hist) .workout-ico svg { width: 40px; height: 40px; }
+
+  /* ─── Metas: resumo + atalho lado a lado, metas em duas colunas ─── */
+  .metas-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .metas-page > .progress-hero { grid-column: 1; }
+  .metas-page > .agua-card { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+  .metas-page > .kcal-atalho { grid-column: 1; grid-row: 2; }
+  .metas-page > .progress-hero { grid-row: 1; }
+  .metas-page > .section-row, .metas-page > .goal-list, .metas-page > :not(.progress-hero):not(.kcal-atalho):not(.goal-list):not(.section-row):not(.agua-card) { grid-column: 1 / -1; }
+  .goal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  /* ─── Perfil: identidade à esquerda, ações à direita ─── */
+  .perfil-page {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+  .perfil-page > .profile-hero {
+    grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 92px;
+    padding: 36px 24px 32px; border-radius: var(--radius-lg);
+    background: var(--sheen, none), rgba(255, 255, 255, 0.035);
+    box-shadow: var(--rim, inset 0 1px 0 rgba(255,255,255,.06)), var(--depth-2, 0 8px 24px rgba(0,0,0,.4));
+  }
+  .perfil-page > :not(.profile-hero) { grid-column: 2; }
+
+  /* ─── Calorias: resumo + ações lado a lado ─── */
+  .calorias {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .calorias > * { grid-column: 1 / -1; }
+  .calorias > .kcal-hero { grid-column: 1; grid-row: 1; }
+  .calorias > .kcal-acoes { grid-column: 2; grid-row: 1; align-self: stretch; }
+  .calorias > .kcal-acoes .kcal-camera { flex: 1; border-radius: var(--radius-lg); padding: 18px 22px 18px 18px; }
+  .calorias > .panel:not(.kcal-config) { grid-column: auto; }
+  .calorias > .guia { grid-column: 1 / -1; }
+
+  /* Avisos (toast) centrados na área de conteúdo, não na janela */
+  .toast { left: calc(50% + 128px); }
+}
+
+/* Telas largas: um pouco mais de respiro */
+@media (min-width: 1280px) {
+  .page-content { padding: 24px 32px 48px; }
+  .topbar { padding: 26px 32px 18px; }
+  .ex-grid { grid-template-columns: 1fr; }
+}
+
+/* Monitores largos (≥ 1680 px): biblioteca de exercícios em duas colunas */
+@media (min-width: 1680px) {
+  .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Configurações: coluna central (como os ajustes do iOS/macOS), não esticada */
+@media (min-width: 900px) {
+  .page-content.config-page { max-width: 760px; }
+}

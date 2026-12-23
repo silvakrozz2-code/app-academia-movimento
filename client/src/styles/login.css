@@ -1,0 +1,176 @@
+.login-screen { min-height: 100vh; display: flex; flex-direction: column; }
+
+.login-visual {
+  position: relative;
+  display: flex; align-items: flex-end;
+  padding: calc(var(--space-6) + env(safe-area-inset-top, 0px)) var(--space-5) var(--space-5);
+  overflow: hidden;
+  background: var(--red);
+  isolation: isolate;
+}
+/* Caveira gigante sangrando para fora do bloco vermelho */
+.login-visual::before {
+  content: '';
+  position: absolute; z-index: -1;
+  right: -60px; top: -40px;
+  width: 280px; height: 320px;
+  background: url('../assets/logo-skull.png') center / contain no-repeat;
+  filter: brightness(0);
+  opacity: 0.16;
+  transform: rotate(-8deg);
+}
+.login-visual-glow { display: none; }
+.login-visual-content { position: relative; width: 100%; }
+.brand-logo {
+  display: block;
+  width: 78px; height: auto;
+  margin-bottom: var(--space-4);
+  filter: drop-shadow(0 10px 22px rgba(60, 0, 8, 0.55));
+}
+.login-visual-content h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.login-visual-content p {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 6px;
+}
+.login-highlights { display: none; list-style: none; }
+
+.login-form-side {
+  flex: 1;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+.login-card { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: var(--space-4); }
+
+.login-tabs {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.login-tabs button {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--text2);
+  transition: background var(--dur), color var(--dur);
+}
+.login-tabs button.active { background: var(--surface-hover); color: var(--text1); }
+
+.login-card h2 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.015em; margin-top: var(--space-2); }
+.login-hint { color: var(--text2); font-size: var(--fs-sm); margin-top: calc(-1 * var(--space-3)); }
+
+.login-staff {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px;
+  color: var(--text2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.login-staff:hover { color: var(--text1); background: var(--surface); }
+.login-demo-btn { width: 100%; justify-content: center; display: flex; align-items: center; gap: 6px; }
+
+@media (min-width: 900px) {
+  .login-screen { flex-direction: row; }
+  .login-visual { min-height: 100vh; flex: 1.1; padding: var(--space-7); align-items: flex-end; }
+  .login-visual::before { right: -120px; top: 10%; width: 620px; height: 700px; }
+  .login-visual-content h1 { font-size: 132px; }
+  .brand-logo { width: 150px; margin-bottom: var(--space-5); }
+  .login-visual-content p { font-size: var(--fs-md); }
+  .login-highlights { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-6); }
+  .login-highlights li { display: flex; align-items: center; gap: var(--space-2); color: #fff; font-weight: 600; }
+  .login-highlights i { font-size: 18px; }
+  .login-form-side { flex: 1; align-items: center; }
+}
+
+/* Botão "Entrar com Google" — segue o padrão visual do Google (fundo claro, logo colorido) */
+.btn-google {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 52px; border-radius: var(--radius-full);
+  background: #fff; color: #1f1f1f; font-weight: 650; font-size: var(--fs-md);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+}
+.btn-google:hover { background: #f3f3f3; }
+.btn-google:disabled { opacity: 0.7; }
+.btn-google .spin { color: #1f1f1f; }
+.login-ou { display: flex; align-items: center; gap: 12px; color: var(--text3); font-size: var(--fs-xs); font-weight: 600; }
+.login-ou::before, .login-ou::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1); }
+
+/* ─── Caveira 3D (login) ─────────────────────────────── */
+.caveira3d {
+  position: relative;
+  width: 124px; height: 140px;
+  margin: 0 0 var(--space-2) -10px;
+  --flutua: 0;
+}
+.caveira3d canvas {
+  position: absolute; inset: 0;
+  width: 100% !important; height: 100% !important;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.caveira3d-fallback {
+  position: absolute; inset: 0; margin: auto;
+  width: 70%; height: auto;
+  /* enquanto o 3D carrega: silhueta escura, para combinar com o cromo preto */
+  filter: brightness(0.14) drop-shadow(0 10px 22px rgba(60, 0, 8, 0.55));
+  transition: opacity 500ms var(--ease-out);
+}
+.caveira3d.pronta canvas { opacity: 1; }
+.caveira3d.pronta .caveira3d-fallback { opacity: 0; }
+/* Sombra de contato: acompanha a flutuação (mais alta = sombra menor e mais clara) */
+.caveira3d-sombra {
+  position: absolute; left: 50%; bottom: 2%;
+  width: 46%; height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 0, 6, 0.55), transparent);
+  filter: blur(4px);
+  transform: translateX(-50%) scale(calc(1 - var(--flutua) * 3));
+  opacity: calc(0.9 - var(--flutua) * 6);
+  pointer-events: none;
+}
+/* Com a caveira 3D, a caveira-fantasma do fundo sai: uma identidade só. */
+.login-visual::before { display: none; }
+
+@media (min-width: 900px) {
+  .login-visual { align-items: stretch; flex-direction: column; justify-content: flex-end; }
+  .caveira3d { width: min(420px, 100%); height: min(46vh, 480px); margin: 0 0 var(--space-4) -24px; }
+  .caveira3d-fallback { width: 52%; }
+}
+
+/* ─── Esqueci minha senha / avisos de e-mail ─── */
+.login-esqueci {
+  align-self: flex-end;
+  margin-top: -6px;
+  padding: 6px 2px;
+  font-size: var(--fs-sm); font-weight: 600;
+  color: var(--red-ink);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.login-esqueci:hover { color: var(--text1); }
+.login-esqueci:focus-visible { outline: 2px solid var(--red-ink); outline-offset: 2px; border-radius: 6px; }
+.login-aviso {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font-size: var(--fs-sm); line-height: 1.45; color: var(--text2);
+}
+.login-aviso i { font-size: 18px; color: var(--red-ink); margin-top: 1px; }
+.login-aviso strong { color: var(--text1); word-break: break-all; }

@@ -1,0 +1,117 @@
+/* =============================================
+   MOVIMENTO — tokens visuais (app do aluno)
+   O painel /admin usa os mesmos valores (admin/src/styles/tokens.css).
+   ============================================= */
+:root {
+  color-scheme: dark;
+
+  /* Superfícies — profundidade por degraus, não por brilho */
+  --bg: #0b0a0a;
+  --bg-elevated: #131111;
+  --surface: #161414;
+  --surface-strong: #1f1c1c;
+  --surface-hover: #262222;
+  --border: #2a2626;
+  --border-strong: #3a3434;
+
+  /* Marca */
+  --red: #e8001d;          /* preenchimentos: botões, placa do dia, seleção */
+  --red-press: #c4001a;
+  --red-hi: #ff2a40;
+  --btn-red: linear-gradient(180deg, #ff1f37 0%, #e8001d 55%, #cf0019 100%);
+  --red-ink: #ff4256;      /* vermelho para TEXTO sobre fundo escuro (contraste ≥ 4.5) */
+  --red-tint: rgba(232, 0, 29, 0.12);
+  --red-line: rgba(232, 0, 29, 0.38);
+
+  /* Apoio */
+  --bone: #efe9e2;         /* "branco osso" — segundo tom dos dados */
+  --steel: #8d8a88;
+  --gold: #d9b45a;
+  --gold-tint: rgba(217, 180, 90, 0.12);
+
+  /* Estados */
+  --ok: #3ecf72;
+  --ok-tint: rgba(62, 207, 114, 0.12);
+  --warn: #f2b33d;
+  --warn-tint: rgba(242, 179, 61, 0.12);
+
+  /* Compatibilidade com nomes antigos usados nos dados (metas) */
+  --green: var(--ok);
+  --blue: var(--bone);
+
+  /* Texto */
+  --text1: #f4efea;
+  --text2: #b3aca6;
+  --text3: #8a8380;
+
+  /* Tipografia */
+  --font-display: 'Bebas Neue', 'Archivo', sans-serif;
+  --font-ui: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+
+  --fs-xs: 0.75rem;   /* 12 */
+  --fs-sm: 0.8125rem; /* 13 */
+  --fs-md: 0.9375rem; /* 15 */
+  --fs-lg: 1.0625rem; /* 17 */
+  --fs-xl: 1.375rem;  /* 22 */
+
+  /* Espaçamento */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Raios — escala estilo iOS (concêntricos: externo = interno + padding) */
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --radius-xl: 34px;
+  --radius-full: 999px;
+
+  /* Material de vidro (translúcido sobre o brilho vermelho do fundo) */
+  --glass: rgba(30, 24, 24, 0.62);
+  --glass-strong: rgba(38, 30, 30, 0.78);
+  --glass-heavy: rgba(22, 17, 17, 0.86);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --blur: blur(22px) saturate(160%);
+
+  /* Sombras em camadas */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 48px -12px rgba(0, 0, 0, 0.75);
+  --shadow-red: 0 6px 18px -6px rgba(232, 0, 29, 0.65), 0 2px 4px rgba(120, 0, 15, 0.4);
+
+
+  /* ─── Profundidade "3D" (inspirada no ícone do app) ───
+     Use em camadas: superfície (--red-glass ou --glass) + brilho (--sheen/--waves)
+     + borda de luz (--rim) + elevação (--depth-N). Documentado em DESIGN.md. */
+  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -3px 6px rgba(70, 0, 10, 0.45);
+  --depth-1: 0 1px 2px rgba(0, 0, 0, 0.45), 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  --depth-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 36px -14px rgba(0, 0, 0, 0.78);
+  --depth-3: 0 4px 10px rgba(0, 0, 0, 0.4), 0 32px 64px -20px rgba(0, 0, 0, 0.85);
+  --glow-red: 0 18px 48px -14px rgba(232, 0, 29, 0.55);
+  --sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0) 55%);
+  --red-glass:
+    radial-gradient(90% 70% at 100% 55%, rgba(255, 40, 60, 0.42), transparent 60%),
+    radial-gradient(80% 60% at 0% 0%, rgba(255, 60, 80, 0.35), transparent 55%),
+    linear-gradient(150deg, #8a0010 0%, #4a0006 48%, #2a0003 100%);
+  --waves:
+    linear-gradient(160deg, transparent 0 34%, rgba(255, 70, 90, 0.16) 34.5% 47%, transparent 47.5%),
+    linear-gradient(160deg, transparent 0 70%, rgba(255, 70, 90, 0.12) 70.5% 84%, transparent 84.5%);
+  --emboss: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 10px 18px rgba(50, 0, 6, 0.65));
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);       /* curva das sheets do iOS */
+  --spring-pop: cubic-bezier(0.34, 1.36, 0.64, 1); /* leve overshoot, só em confirmações */
+  --dur: 200ms;
+  --press: 0.96;
+
+  /* Layout */
+  --app-max-width: 480px;
+  --nav-h: 68px;
+}

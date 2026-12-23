@@ -1,0 +1,29 @@
+# Nunca enviar para a Vercel: segredos, dados locais e coisas pesadas/desnecessárias.
+.env
+.env.*
+!.env.example
+config/serviceAccountKey.json
+data/local-db.json
+
+# Dependências e builds (a Vercel instala e compila do zero)
+node_modules
+client/node_modules
+admin/node_modules
+client/dist
+admin/dist
+publico
+
+# Modelo de IA local (em produção o celular baixa do Hugging Face)
+models/Xenova
+client/public/ort/ort-wasm-*
+
+# Só de desenvolvimento
+tests
+.impeccable
+.vscode
+Dockerfile
+.dockerignore
+*.log
+
+# Segredo do despertador de notificações (scripts/vercel-segredos.js PUSH)
+config/cron-secret.txt
